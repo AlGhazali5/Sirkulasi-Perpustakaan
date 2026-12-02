@@ -1,0 +1,132 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        font-family: 'Inter', system-ui, sans-serif;
+        color: theme('colors.text.primary');
+    }
+
+    body {
+        @apply bg-primary-lighter min-h-screen;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+        @apply bg-primary-lighter rounded-full;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        @apply bg-primary/30 rounded-full hover:bg-primary/40 transition-colors;
+    }
+}
+
+@layer components {
+    /* Glassmorphism effect */
+    .glass-card {
+        @apply bg-white/90 backdrop-blur-sm border border-white/20 shadow-glass;
+    }
+
+    /* Modern card */
+    .card {
+        @apply bg-surface rounded-xl p-6 shadow-soft border border-primary-light/10 transition-all duration-200 hover:shadow-medium;
+    }
+
+    /* Primary button */
+    .btn-primary {
+        @apply bg-primary text-white px-6 py-3 rounded-lg font-medium transition-all duration-200
+               hover:bg-primary-dark hover:shadow-medium active:scale-[0.98]
+               focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2;
+    }
+
+    /* Secondary button */
+    .btn-secondary {
+        @apply bg-white text-primary border border-primary/20 px-6 py-3 rounded-lg font-medium transition-all duration-200
+               hover:bg-primary-lighter hover:border-primary/40 active:scale-[0.98];
+    }
+
+    /* Table styling */
+    .table-modern {
+        @apply w-full border-collapse rounded-xl overflow-hidden;
+    }
+
+    .table-modern thead {
+        @apply bg-primary-lighter;
+    }
+
+    .table-modern th {
+        @apply py-4 px-6 text-left text-sm font-semibold text-text-primary tracking-wide;
+    }
+
+    .table-modern td {
+        @apply py-4 px-6 text-sm border-t border-primary-light/10;
+    }
+
+    .table-modern tbody tr {
+        @apply hover:bg-primary-lighter/50 transition-colors;
+    }
+
+    /* Form input styling */
+    .input-field {
+        @apply w-full px-4 py-3 bg-white border border-primary-light/30 rounded-lg
+               text-text-primary placeholder:text-text-muted focus:outline-none
+               focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200;
+    }
+
+    /* Badge styling */
+    .badge {
+        @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-medium;
+    }
+
+    .badge-success {
+        @apply bg-emerald-50 text-emerald-700 border border-emerald-100;
+    }
+
+    .badge-warning {
+        @apply bg-amber-50 text-amber-700 border border-amber-100;
+    }
+
+    .badge-danger {
+        @apply bg-red-50 text-red-700 border border-red-100;
+    }
+
+    .badge-info {
+        @apply bg-primary-lighter text-primary border border-primary/30;
+    }
+
+    /* Sidebar menu item */
+    .sidebar-item {
+        @apply flex items-center gap-3 px-4 py-3 rounded-lg text-text-primary font-medium
+               transition-all duration-200 hover:bg-primary/10 hover:text-primary;
+    }
+
+    .sidebar-item.active {
+        @apply bg-primary/15 text-primary border-l-4 border-primary;
+    }
+
+    /* Stat card */
+    .stat-card {
+        @apply card p-5 flex flex-col;
+    }
+
+    .stat-card-icon {
+        @apply w-12 h-12 rounded-xl flex items-center justify-center mb-4;
+    }
+
+    .stat-card-value {
+        @apply text-3xl font-bold text-text-primary mb-1;
+    }
+
+    .stat-card-label {
+        @apply text-text-secondary text-sm;
+    }
+}
